@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bible Characters Adventure</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f9f9f9;
+        }
+        .character-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .character-card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <h1 class="text-center mb-4">성경 속 인물 탐험</h1>
+    <div id="characters" class="row g-4">
+        <!-- Character cards will be inserted here -->
+    </div>
+    <div id="characterModal" class="modal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="modalBody"></div>
+        </div>
+      </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script>
+const characters = [
+  {name: '모세', info: '모세는 이스라엘을 이집트에서 이끈 지도자입니다. 하나님께 십계명을 받았습니다.'},
+  {name: '다윗', info: '다윗은 골리앗을 물리친 용사이며 훗날 이스라엘의 왕이 되었습니다.'},
+  {name: '마리아', info: '마리아는 예수님의 어머니로, 겸손과 믿음의 본을 보였습니다.'},
+  {name: '베드로', info: '예수님의 제자 중 한 명으로, 예수님을 세 번 부인했지만 다시 회복되었습니다.'},
+];
+
+const container = document.getElementById('characters');
+characters.forEach((c, index) => {
+    const col = document.createElement('div');
+    col.className = 'col-6 col-md-3';
+
+    const card = document.createElement('div');
+    card.className = 'card character-card';
+    card.dataset.index = index;
+
+    const body = document.createElement('div');
+    body.className = 'card-body text-center';
+
+    const title = document.createElement('h5');
+    title.className = 'card-title';
+    title.innerText = c.name;
+
+    body.appendChild(title);
+    card.appendChild(body);
+    col.appendChild(card);
+    container.appendChild(col);
+});
+
+const modal = new bootstrap.Modal(document.getElementById('characterModal'));
+document.getElementById('characters').addEventListener('click', event => {
+    const card = event.target.closest('.character-card');
+    if (!card) return;
+    const idx = card.dataset.index;
+    const character = characters[idx];
+    document.getElementById('modalTitle').innerText = character.name;
+    document.getElementById('modalBody').innerText = character.info;
+    modal.show();
+});
+</script>
+</body>
+</html>
